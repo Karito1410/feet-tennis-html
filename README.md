@@ -5,6 +5,137 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Feettennis</title>
     <link rel="stylesheet" href="css/styles.css">
+    <style>
+   <!-- Modal de Login  --¡>
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Iniciar Sesión</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Usuario" required>
+      <input type="password" id="password" placeholder="Contraseña" required>
+      <button type="submit" class="btn-submit">Ingresar</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== Dashboard de Administrador --¡>
+<section id="adminDashboard" class="admin-dashboard" style="display:none;">
+  <aside class="sidebar">
+    <h3>Menú</h3>
+    <a href="#adminHome">Inicio</a>
+    <a href="#clientes">Clientes</a>
+    <a href="#ventas">Ventas</a>
+    <a href="#productos">Productos</a>
+    <a href="#proveedores">Proveedores</a>
+    <a href="#empleados">Empleados</a>
+    <a href="#" id="logoutAdmin">Cerrar Sesión</a>
+  </aside>
+
+  <main class="dashboard-content">
+    <header>
+      <h2 id="adminTitle">Bienvenida</h2>
+    </header>
+
+    <section id="adminHome" class="panel-section">
+      <h2>Inicio del Administrador</h2>
+      <p>Bienvenida al panel de control.</p>
+    </section>
+
+    <section id="clientes" class="panel-section" style="display:none;">
+      <h2>Gestión de Clientes</h2>
+      <p>Aquí podrás administrar los clientes.</p>
+    </section>
+
+    <section id="ventas" class="panel-section" style="display:none;">
+      <h2>Gestión de Ventas</h2>
+      <p>Aquí podrás ver y registrar ventas.</p>
+    </section>
+
+    <section id="productos" class="panel-section" style="display:none;">
+      <h2>Gestión de Productos</h2>
+      <p>Aquí podrás administrar los productos.</p>
+    </section>
+
+    <section id="proveedores" class="panel-section" style="display:none;">
+      <h2>Gestión de Proveedores</h2>
+      <p>Aquí podrás administrar los proveedores.</p>
+    </section>
+
+    <section id="empleados" class="panel-section" style="display:none;">
+      <h2>Gestión de Empleados</h2>
+      <p>Aquí podrás administrar los empleados.</p>
+    </section>
+  </main>
+</section>
+
+<!-- ===== Script de Login y Dashboard ===== -->
+<script>
+  <!-- Lista de administradoras--¡>
+  .const admins = {
+    "yelen_admi1410": "diazbravo",
+    "tatiana_admi1410": "martintriana",
+    "karol_admi1410": "rubianosalcedo"
+  };
+
+  // Abrir modal
+  document.querySelectorAll('.sesion').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      document.getElementById('loginModal').style.display = 'block';
+    });
+  });
+
+  // Cerrar modal
+  document.querySelector('.close').onclick = function() {
+    document.getElementById('loginModal').style.display = 'none';
+  }
+
+  // Cerrar clickeando fuera
+  window.onclick = function(e) {
+    if (e.target == document.getElementById('loginModal')) {
+      document.getElementById('loginModal').style.display = 'none';
+    }
+  }
+
+  // Validar Login
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const user = document.getElementById('username').value.toLowerCase();
+    const pass = document.getElementById('password').value;
+
+    if(admins[user] && admins[user] === pass){
+      document.getElementById('loginModal').style.display = 'none';
+      document.getElementById('adminDashboard').style.display = 'flex';
+      document.getElementById('adminHome').style.display = 'block';
+      document.getElementById('adminTitle').innerText = "Bienvenida " + user.split("_")[0].charAt(0).toUpperCase() + user.split("_")[0].slice(1);
+    } else {
+      alert("Usuario o contraseña incorrectos");
+    }
+  });
+
+  // Sidebar navegación
+  document.querySelectorAll('.sidebar a').forEach(link=>{
+    link.addEventListener('click', function(e){
+      if(this.getAttribute("href") === "#") return; // logout
+      e.preventDefault();
+      document.querySelectorAll('.panel-section').forEach(sec=>sec.style.display="none");
+      let target = this.getAttribute("href");
+      if(document.querySelector(target)){
+        document.querySelector(target).style.display="block";
+        document.getElementById("adminTitle").innerText = document.querySelector(target+" h2").innerText;
+      }
+    });
+  });
+
+  // Logout
+  document.getElementById('logoutAdmin').addEventListener('click', function(e){
+    e.preventDefault();
+    document.getElementById('adminDashboard').style.display = 'none';
+    alert("Sesión cerrada");
+  });
+</script>
+    
     
 </head>
 <body>
