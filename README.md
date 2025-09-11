@@ -78,64 +78,7 @@
     "karol_admi1410": "rubianosalcedo"
   };
 
-  // Abrir modal
-  document.querySelectorAll('.sesion').forEach(btn=>{
-    btn.addEventListener('click', (e)=>{
-      e.preventDefault();
-      document.getElementById('loginModal').style.display = 'block';
-    });
-  });
-
-  // Cerrar modal
-  document.querySelector('.close').onclick = function() {
-    document.getElementById('loginModal').style.display = 'none';
-  }
-
-  // Cerrar clickeando fuera
-  window.onclick = function(e) {
-    if (e.target == document.getElementById('loginModal')) {
-      document.getElementById('loginModal').style.display = 'none';
-    }
-  }
-
-  // Validar Login
-  document.getElementById('loginForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    const user = document.getElementById('username').value.toLowerCase();
-    const pass = document.getElementById('password').value;
-
-    if(admins[user] && admins[user] === pass){
-      document.getElementById('loginModal').style.display = 'none';
-      document.getElementById('adminDashboard').style.display = 'flex';
-      document.getElementById('adminHome').style.display = 'block';
-      document.getElementById('adminTitle').innerText = "Bienvenida " + user.split("_")[0].charAt(0).toUpperCase() + user.split("_")[0].slice(1);
-    } else {
-      alert("Usuario o contraseña incorrectos");
-    }
-  });
-
-  // Sidebar navegación
-  document.querySelectorAll('.sidebar a').forEach(link=>{
-    link.addEventListener('click', function(e){
-      if(this.getAttribute("href") === "#") return; // logout
-      e.preventDefault();
-      document.querySelectorAll('.panel-section').forEach(sec=>sec.style.display="none");
-      let target = this.getAttribute("href");
-      if(document.querySelector(target)){
-        document.querySelector(target).style.display="block";
-        document.getElementById("adminTitle").innerText = document.querySelector(target+" h2").innerText;
-      }
-    });
-  });
-
-  // Logout
-  document.getElementById('logoutAdmin').addEventListener('click', function(e){
-    e.preventDefault();
-    document.getElementById('adminDashboard').style.display = 'none';
-    alert("Sesión cerrada");
-  });
-</script>
-    
+ 
     
 </head>
 <body>
