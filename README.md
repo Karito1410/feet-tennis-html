@@ -5,96 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Feettennis</title>
     <link rel="stylesheet" href="css/styles.css">
-    <style>
-   <!-- Modal de Login  --¡>
-<div id="loginModal" class="modal">
-  <div class="modal-content">
-    <span class="close">&times;</span>
-    <h2>Iniciar Sesión</h2>
-    <form id="loginForm">
-      <input type="text" id="username" placeholder="Usuario" required>
-      <input type="password" id="password" placeholder="Contraseña" required>
-      <button type="submit" class="btn-submit">Ingresar</button>
-    </form>
-  </div>
-</div>
 
-<!-- ===== Dashboard de Administrador --¡>
-<section id="adminDashboard" class="admin-dashboard" style="display:none;">
-  <aside class="sidebar">
-    <h3>Menú</h3>
-    <a href="#adminHome">Inicio</a>
-    <a href="#clientes">Clientes</a>
-    <a href="#ventas">Ventas</a>
-    <a href="#productos">Productos</a>
-    <a href="#proveedores">Proveedores</a>
-    <a href="#empleados">Empleados</a>
-    <a href="#" id="logoutAdmin">Cerrar Sesión</a>
-  </aside>
-
-  <main class="dashboard-content">
-    <header>
-      <h2 id="adminTitle">Bienvenida</h2>
-    </header>
-
-    <section id="adminHome" class="panel-section">
-      <h2>Inicio del Administrador</h2>
-      <p>Bienvenida al panel de control.</p>
-    </section>
-
-    <section id="clientes" class="panel-section" style="display:none;">
-      <h2>Gestión de Clientes</h2>
-      <p>Aquí podrás administrar los clientes.</p>
-    </section>
-
-    <section id="ventas" class="panel-section" style="display:none;">
-      <h2>Gestión de Ventas</h2>
-      <p>Aquí podrás ver y registrar ventas.</p>
-    </section>
-
-    <section id="productos" class="panel-section" style="display:none;">
-      <h2>Gestión de Productos</h2>
-      <p>Aquí podrás administrar los productos.</p>
-    </section>
-
-    <section id="proveedores" class="panel-section" style="display:none;">
-      <h2>Gestión de Proveedores</h2>
-      <p>Aquí podrás administrar los proveedores.</p>
-    </section>
-
-    <section id="empleados" class="panel-section" style="display:none;">
-      <h2>Gestión de Empleados</h2>
-      <p>Aquí podrás administrar los empleados.</p>
-    </section>
-  </main>
-</section>
-
-<!-- ===== Script de Login y Dashboard ===== -->
-<script>
-  <!-- Lista de administradoras--¡>
-  .const admins = {
-    "yelen_admi1410": "diazbravo",
-    "tatiana_admi1410": "martintriana",
-    "karol_admi1410": "rubianosalcedo"
-  };
-
- 
     
 </head>
 <body>
     <header class="header">
         <nav class="nav">
 
-            <div class
+            
             <div class="logo"><img src="img/logo.png" width="90px"></div>
             <h1>Feettennis</h1>
             <ul class="nav-links">
-                <li><a href="#home">Inicio</a></li>
+                 <li><a href="#home">Inicio</a></li>
                 <li><a href="#products">Productos</a></li>
                 <li><a href="#about">Nosotros</a></li>
                 <li><a href="#contact">Contacto</a></li>
-                <li><a href="#contact"><img src="assets/img/carrito.png" width="50px"></a></li>
-                <li><a href="#sesion" class="sesion">Iniciar Sesión</a></li>
+                <li><a href="#contact"><img src="img/logocarrito.png.png" width="45px"></a></li>
+                <li><a href="feettennis2.html" class="sesion">Iniciar Sesión</a></li>
+                
+
             </ul>
             <div class="mobile-menu-btn" id="mobileMenuBtn">
                 <span></span>
@@ -102,7 +31,7 @@
                 <span></span>
             </div>
             <div class="mobile-menu" id="mobileMenu">
-                <a href="#home">Inicio</a>
+                <a href="#home">Inicio</a> 
                 <a href="#products">Productos</a>
                 <a href="#about">Nosotros</a>
                 <a href="#contact">Contacto</a>
@@ -137,7 +66,8 @@
                     <a href="#" class="btn">Ver Detalles</a>
                 </div>
                 <div class="product-card">
-                    <div class="product-icon"><img src="img/logoropa.jpg" width="80px"></div>
+                    <div class="product-icon"><img src="img/ropadeportive.png" width="80px" border-radius:60%></div>
+                   
                     <h3>Ropa Deportiva</h3>
                     <p>Prendas cómodas, transpirables y con excelente ajuste, ideales para entrenamientos, deporte o un look deportivo casual. Incluye camisetas, sudaderas, pantalones, licras, tops y más, con materiales de alta calidad que ofrecen libertad de movimiento y durabilidad.</p>
                     <div class="price">desde $80.000</div>
@@ -165,7 +95,7 @@
                     <a href="#contact" class="btn">Conocer Más</a>
                 </div>
                 <div class="about-image">
-                    <img src="img/calidadconfianza.jpeg" width="500px">
+                    <img src="img/cliente.png" width="500px">
                 </div>
             </div>
         </div>
@@ -183,7 +113,7 @@
                     <a href="#contact" class="btn">Conocer Más</a>
                 </div>
                 <div class="about-image">
-                    <img src="assets/img/tecnology.png">
+                    
                 </div>
         </div>
     </section>
@@ -227,5 +157,5 @@
     
    
   <script src="assets/js/script.js"></script>
-</body>
+ 
 </html>
